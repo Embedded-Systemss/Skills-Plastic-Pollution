@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Plastic Pollution | Small Choices. Big Impact.</title>
+<meta name="description" content="An interactive experience about plastic pollution — learn, play games, take a quiz and discover how to protect our oceans.">
+<meta name="theme-color" content="#0B2540">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ WELCOME / SPLASH SCREEN (QR landing) ============ -->
+<div id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+  <div class="welcome-waves" aria-hidden="true">
+    <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+    <div class="bubble b4"></div><div class="bubble b5"></div><div class="bubble b6"></div>
+  </div>
+  <div class="welcome-content">
+    <span class="welcome-emoji" aria-hidden="true">🌊🐢</span>
+    <h1 id="welcome-title">Welcome to our<br><span class="text-gradient">Plastic Pollution Experience</span></h1>
+    <p>Explore, play games, test your knowledge and discover how small actions can protect our oceans.</p>
+    <button id="enter-site-btn" class="btn btn-primary btn-large">Dive In</button>
+  </div>
+</div>
+
+<!-- ============ PROGRESS BAR ============ -->
+<div id="progress-bar-wrap" aria-hidden="true">
+  <div id="progress-bar"></div>
+</div>
+
+<!-- ============ TOP NAV ============ -->
+<header id="site-header">
+  <nav class="nav-container" aria-label="Main navigation">
+    <a href="#home" class="nav-logo">🌊 <span>Plastic Pollution</span></a>
+    <button id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul id="nav-links">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#learn" class="nav-link">Learn</a></li>
+      <li><a href="#games" class="nav-link">Games</a></li>
+      <li><a href="#quiz" class="nav-link">Quiz</a></li>
+      <li><a href="#facts" class="nav-link">Facts</a></li>
+      <li><a href="#action" class="nav-link">Take Action</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button id="sound-toggle" class="icon-btn" aria-pressed="false" aria-label="Mute sound effects" title="Toggle sound">🔊</button>
+      <button id="theme-toggle" class="icon-btn" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+
+  <!-- ============ HERO / HOME ============ -->
+  <section id="home" class="hero">
+    <div class="ocean-bg" aria-hidden="true">
+      <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+      <div class="bubble b4"></div><div class="bubble b5"></div><div class="bubble b6"></div><div class="bubble b7"></div>
+      <svg class="turtle-swim" width="70" height="60" viewBox="0 0 70 60" aria-hidden="true">
+        <ellipse cx="35" cy="32" rx="24" ry="18" fill="var(--teal)"/>
+        <path d="M35 14 C20 14 12 24 12 32 C12 42 22 48 35 48 C48 48 58 42 58 32 C58 24 50 14 35 14 Z" fill="var(--teal-dark)"/>
+        <circle cx="35" cy="30" r="14" fill="none" stroke="var(--teal-light)" stroke-width="1.5" opacity="0.6"/>
+        <ellipse cx="12" cy="20" rx="8" ry="6" fill="var(--teal-dark)"/>
+        <ellipse cx="16" cy="46" rx="7" ry="5" fill="var(--teal-dark)"/>
+        <ellipse cx="55" cy="46" rx="7" ry="5" fill="var(--teal-dark)"/>
+        <ellipse cx="58" cy="20" rx="7" ry="5" fill="var(--teal-dark)"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <p class="eyebrow">A school project for our one ocean</p>
+      <h1 class="hero-title">Plastic<br>Pollution</h1>
+      <p class="hero-subtitle">Small Choices. Big Impact.</p>
+      <button class="btn btn-primary btn-large" id="start-exploring-btn">Start Exploring ↓</button>
+    </div>
+    <svg class="wave-divider" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,64 C240,120 480,0 720,32 C960,64 1200,120 1440,64 L1440,120 L0,120 Z" fill="var(--bg-body)"></path>
+    </svg>
+  </section>
+
+  <!-- ============ NAV CARDS ============ -->
+  <section id="explore" class="section explore-cards">
+    <h2 class="section-title reveal">Explore the Experience</h2>
+    <div class="card-grid">
+      <a href="#learn" class="nav-card reveal">
+        <span class="nav-card-icon">📘</span>
+        <h3>Learn</h3>
+        <p>Discover the facts behind the plastic crisis.</p>
+      </a>
+      <a href="#games" class="nav-card reveal">
+        <span class="nav-card-icon">🎮</span>
+        <h3>Games</h3>
+        <p>Four playable challenges about ocean plastic.</p>
+      </a>
+      <a href="#quiz" class="nav-card reveal">
+        <span class="nav-card-icon">📝</span>
+        <h3>Quiz</h3>
+        <p>Test your knowledge with 20 questions.</p>
+      </a>
+      <a href="#action" class="nav-card reveal">
+        <span class="nav-card-icon">🌍</span>
+        <h3>Take Action</h3>
+        <p>Simple habits that make a real difference.</p>
+      </a>
+      <a href="#facts" class="nav-card reveal">
+        <span class="nav-card-icon">✨</span>
+        <h3>Amazing Facts</h3>
+        <p>Jaw-dropping numbers about plastic pollution.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ LEARN ============ -->
+  <section id="learn" class="section">
+    <h2 class="section-title reveal">Learn</h2>
+    <p class="section-lead reveal">Understand the problem before you can help solve it.</p>
+
+    <div class="learn-grid">
+
+      <article class="info-card reveal">
+        <div class="info-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="30" fill="none" stroke="var(--teal)" stroke-width="3"/><path d="M20 40 L28 24 L36 36 L44 22" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>What is plastic pollution?</h3>
+        <p>Plastic pollution is the build-up of plastic items in the environment — on land, in rivers, and especially in the ocean — where it harms wildlife, habitats and even people. Because plastic is cheap and durable, it barely breaks down; it just breaks up into smaller and smaller pieces.</p>
+      </article>
+
+      <article class="info-card reveal">
+        <div class="info-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56"><rect x="10" y="26" width="44" height="22" rx="4" fill="none" stroke="var(--teal)" stroke-width="3"/><path d="M18 26 L24 12 H40 L46 26" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Where does plastic come from?</h3>
+        <p>Most ocean plastic starts on land — packaging, bottles, bags, fishing gear and microfibres from clothing. It travels through drains, rivers and coastlines, carried by wind and rain until it reaches the sea.</p>
+      </article>
+
+      <article class="info-card reveal">
+        <div class="info-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56"><path d="M6 40 Q16 30 26 40 T46 40 T64 40" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="20" r="6" fill="var(--teal)"/></svg>
+        </div>
+        <h3>How it affects our oceans</h3>
+        <p>An estimated 8 million tonnes of plastic enter the ocean every year<sup>[1]</sup>. It smothers coral reefs, pollutes beaches and forms huge collections of floating debris such as the Great Pacific Garbage Patch.</p>
+      </article>
+
+      <article class="info-card reveal">
+        <div class="info-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56"><ellipse cx="32" cy="34" rx="22" ry="14" fill="none" stroke="var(--teal)" stroke-width="3"/><path d="M50 34 L60 26 L60 42 Z" fill="var(--teal)"/><circle cx="22" cy="30" r="2.5" fill="var(--teal)"/></svg>
+        </div>
+        <h3>How it affects wildlife</h3>
+        <p>More than 700 marine species are known to be affected by plastic through entanglement or ingestion<sup>[2]</sup>. Turtles mistake floating bags for jellyfish, seabirds feed plastic fragments to their chicks, and fish absorb tiny particles into their bodies.</p>
+      </article>
+
+      <article class="info-card reveal">
+        <div class="info-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56"><circle cx="18" cy="20" r="3" fill="var(--teal)"/><circle cx="34" cy="14" r="2" fill="var(--teal)"/><circle cx="46" cy="26" r="3" fill="var(--teal)"/><circle cx="24" cy="36" r="2" fill="var(--teal)"/><circle cx="42" cy="42" r="2.5" fill="var(--teal)"/><circle cx="14" cy="46" r="2" fill="var(--teal)"/></svg>
+        </div>
+        <h3>Microplastics</h3>
+        <p>Microplastics are fragments smaller than 5mm, created when larger plastic breaks down or shed directly from products like clothes and cosmetics. They have been found in drinking water, food, air, and inside the human body<sup>[3]</sup>.</p>
+      </article>
+
+      <article class="info-card reveal">
+        <div class="info-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56"><path d="M32 8 L40 20 H24 Z" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/><path d="M32 56 L24 44 H40 Z" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/><path d="M10 40 L18 26 L26 34 Z" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/><path d="M54 40 L46 26 L38 34 Z" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Why recycling alone isn't enough</h3>
+        <p>Globally, less than 10% of all plastic ever made has been recycled<sup>[4]</sup>. Recycling helps, but reducing what we use and refusing single-use plastic in the first place has a far bigger impact.</p>
+      </article>
+
+    </div>
+
+    <div class="stats-strip reveal">
+      <div class="stat-block">
+        <span class="stat-number" data-count="8" data-suffix="M+">0</span>
+        <span class="stat-label">Tonnes of plastic enter oceans yearly</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-number" data-count="450">0</span>
+        <span class="stat-label">Years for a bottle to break down</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-number" data-count="700" data-suffix="+">0</span>
+        <span class="stat-label">Marine species affected</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-number" data-count="10" data-suffix="%">0</span>
+        <span class="stat-label">Of all plastic ever recycled</span>
+      </div>
+    </div>
+    <p class="sources-note reveal">Sources: [1] Jambeck et al., Science (2015) · [2] UN Environment Programme · [3] National Geographic / WHO · [4] OECD Global Plastics Outlook. Figures are widely-cited estimates used for educational purposes.</p>
+  </section>
+
+  <!-- ============ GAMES ============ -->
+  <section id="games" class="section">
+    <h2 class="section-title reveal">Games</h2>
+    <p class="section-lead reveal">Play, learn and earn badges along the way.</p>
+
+    <div class="game-tabs reveal" role="tablist" aria-label="Choose a game">
+      <button class="game-tab active" data-game="sorting" role="tab" aria-selected="true">🗑️ Sorting</button>
+      <button class="game-tab" data-game="cleanup" role="tab" aria-selected="false">🌊 Ocean Cleanup</button>
+      <button class="game-tab" data-game="truefalse" role="tab" aria-selected="false">✅ True or False</button>
+      <button class="game-tab" data-game="memory" role="tab" aria-selected="false">🧠 Memory Match</button>
+    </div>
+
+    <!-- GAME 1: SORTING -->
+    <div class="game-panel active" id="game-sorting">
+      <div class="game-card reveal">
+        <h3>Plastic Sorting Challenge</h3>
+        <p>Drag (or tap) each item into the correct bin. Score out of 10.</p>
+        <div class="sorting-hud">
+          <span>Item <span id="sorting-count">1</span> / 10</span>
+          <span>Score: <span id="sorting-score">0</span></span>
+        </div>
+        <div class="sorting-item-stage">
+          <div id="sorting-item" class="drag-item" draggable="true" tabindex="0" role="button" aria-label="Current item to sort"></div>
+        </div>
+        <div class="bins-row" id="bins-row">
+          <div class="bin" data-bin="plastic"><span class="bin-icon">♻️</span><span>Plastic</span></div>
+          <div class="bin" data-bin="paper"><span class="bin-icon">📄</span><span>Paper</span></div>
+          <div class="bin" data-bin="glass"><span class="bin-icon">🍾</span><span>Glass</span></div>
+          <div class="bin" data-bin="general"><span class="bin-icon">🗑️</span><span>General</span></div>
+        </div>
+        <p class="game-feedback" id="sorting-feedback" aria-live="polite"></p>
+        <div class="game-result" id="sorting-result" hidden>
+          <h4>Final Score: <span id="sorting-final"></span>/10</h4>
+          <button class="btn btn-secondary" id="sorting-restart">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 2: OCEAN CLEANUP -->
+    <div class="game-panel" id="game-cleanup">
+      <div class="game-card reveal">
+        <h3>Ocean Cleanup</h3>
+        <p>Tap the floating plastic before it drifts into the turtle! 60 seconds.</p>
+        <div class="cleanup-hud">
+          <span>Time: <span id="cleanup-timer">60</span>s</span>
+          <span>Score: <span id="cleanup-score">0</span></span>
+          <span>High Score: <span id="cleanup-highscore">0</span></span>
+        </div>
+        <div class="cleanup-stage" id="cleanup-stage">
+          <div class="cleanup-turtle" aria-hidden="true">🐢</div>
+          <button class="btn btn-primary" id="cleanup-start">Start Game</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 3: TRUE OR FALSE -->
+    <div class="game-panel" id="game-truefalse">
+      <div class="game-card reveal">
+        <h3>True or False</h3>
+        <p>15 statements about plastic pollution. Choose wisely!</p>
+        <div class="tf-hud">
+          <span>Question <span id="tf-count">1</span>/15</span>
+          <span>Score: <span id="tf-score">0</span></span>
+        </div>
+        <p class="tf-statement" id="tf-statement">Loading...</p>
+        <div class="tf-buttons">
+          <button class="btn btn-primary" id="tf-true">True</button>
+          <button class="btn btn-secondary" id="tf-false">False</button>
+        </div>
+        <p class="game-feedback" id="tf-feedback" aria-live="polite"></p>
+        <div class="game-result" id="tf-result" hidden>
+          <h4>Final Score: <span id="tf-final"></span>/15</h4>
+          <button class="btn btn-secondary" id="tf-restart">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 4: MEMORY MATCH -->
+    <div class="game-panel" id="game-memory">
+      <div class="game-card reveal">
+        <h3>Memory Match</h3>
+        <p>Flip cards and find every matching pair.</p>
+        <div class="memory-hud">
+          <span>Moves: <span id="memory-moves">0</span></span>
+          <span>Time: <span id="memory-time">0s</span></span>
+        </div>
+        <div class="memory-grid" id="memory-grid"></div>
+        <div class="game-result" id="memory-result" hidden>
+          <h4>Completed in <span id="memory-final-moves"></span> moves — <span id="memory-final-time"></span></h4>
+          <button class="btn btn-secondary" id="memory-restart">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="quiz" class="section">
+    <h2 class="section-title reveal">Quiz Time</h2>
+    <p class="section-lead reveal">20 questions, shuffled every time you play.</p>
+
+    <div class="quiz-card reveal">
+      <div id="quiz-intro">
+        <p>Ready to test what you've learned about plastic pollution?</p>
+        <button class="btn btn-primary btn-large" id="quiz-start-btn">Start Quiz</button>
+      </div>
+
+      <div id="quiz-play" hidden>
+        <div class="quiz-hud">
+          <span>Question <span id="quiz-count">1</span>/20</span>
+          <span>Score: <span id="quiz-score">0</span></span>
+        </div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+        <h3 class="quiz-question" id="quiz-question"></h3>
+        <div class="quiz-options" id="quiz-options"></div>
+        <p class="quiz-explanation" id="quiz-explanation" hidden></p>
+        <button class="btn btn-primary" id="quiz-next-btn" hidden>Next Question</button>
+      </div>
+
+      <div id="quiz-results" hidden>
+        <h3>Quiz Complete! 🎉</h3>
+        <p class="quiz-final-score" id="quiz-final-score"></p>
+        <p id="quiz-final-percent"></p>
+        <div id="quiz-review"></div>
+        <button class="btn btn-secondary" id="quiz-restart-btn">Try Again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AMAZING FACTS ============ -->
+  <section id="facts" class="section">
+    <h2 class="section-title reveal">Amazing Facts</h2>
+    <p class="section-lead reveal">Numbers that put the crisis into perspective.</p>
+    <div class="facts-grid">
+      <div class="fact-card reveal"><span class="fact-emoji">🌊</span><p>Over <strong>8 million tonnes</strong> of plastic enter our oceans every single year.</p></div>
+      <div class="fact-card reveal"><span class="fact-emoji">⏳</span><p>A single plastic bottle can take around <strong>450 years</strong> to break down.</p></div>
+      <div class="fact-card reveal"><span class="fact-emoji">🐢</span><p>More than <strong>700 marine species</strong> are affected by plastic pollution.</p></div>
+      <div class="fact-card reveal"><span class="fact-emoji">🍾</span><p><strong>Millions</strong> of plastic bottles are bought every single minute worldwide.</p></div>
+      <div class="fact-card reveal"><span class="fact-emoji">🔬</span><p>Microplastics have been found in <strong>food, water, and even the human body</strong>.</p></div>
+      <div class="fact-card reveal"><span class="fact-emoji">♻️</span><p>Less than <strong>10%</strong> of all plastic ever made has actually been recycled.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ TAKE ACTION ============ -->
+  <section id="action" class="section">
+    <h2 class="section-title reveal">Take Action</h2>
+    <p class="section-lead reveal">Small daily choices add up to a big impact.</p>
+    <div class="action-list">
+      <div class="action-item reveal"><span class="action-icon">🚰</span><div><h3>Use a reusable bottle</h3><p>Refill instead of buying single-use plastic bottles.</p></div></div>
+      <div class="action-item reveal"><span class="action-icon">🛍️</span><div><h3>Bring reusable shopping bags</h3><p>Keep a few in your bag, car, or by the door.</p></div></div>
+      <div class="action-item reveal"><span class="action-icon">🚫</span><div><h3>Avoid single-use plastics</h3><p>Say no to straws, cutlery and packaging where you can.</p></div></div>
+      <div class="action-item reveal"><span class="action-icon">♻️</span><div><h3>Recycle correctly</h3><p>Learn your local rules — clean and sort items properly.</p></div></div>
+      <div class="action-item reveal"><span class="action-icon">🧹</span><div><h3>Join local clean-up events</h3><p>Beach and river clean-ups make a visible difference.</p></div></div>
+      <div class="action-item reveal"><span class="action-icon">📣</span><div><h3>Encourage friends and family</h3><p>Share what you learn — habits spread through communities.</p></div></div>
+    </div>
+
+    <div class="badges-panel reveal">
+      <h3>Your Badges</h3>
+      <div class="badges-grid" id="badges-grid">
+        <div class="badge-item" data-badge="sorting"><span class="badge-icon">🗑️</span><span>Sorter</span></div>
+        <div class="badge-item" data-badge="cleanup"><span class="badge-icon">🌊</span><span>Cleaner</span></div>
+        <div class="badge-item" data-badge="truefalse"><span class="badge-icon">✅</span><span>Fact Checker</span></div>
+        <div class="badge-item" data-badge="memory"><span class="badge-icon">🧠</span><span>Memory Master</span></div>
+        <div class="badge-item" data-badge="quiz"><span class="badge-icon">🏆</span><span>Quiz Champion</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer">
+  <p>Made for a school project on Plastic Pollution 🌊 &mdash; Protect our oceans, one small choice at a time.</p>
+</footer>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<!-- Toast for badges -->
+<div id="badge-toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
